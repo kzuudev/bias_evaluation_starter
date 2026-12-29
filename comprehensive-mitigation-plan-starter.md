@@ -233,7 +233,63 @@ Human oversight is important because automated evaluation methods cannot fully u
 
 For example, a lexicon-based tool may detect gender-related words, but it cannot always determine whether those words are being used appropriately.
 
-Therefore, I recommend maintaining human involvement in the evaluation process.
+Therefore, I recommend maintaining human involvement in the evaluation process.\
+
+### 3.5 Risk-to-Safeguard Mapping
+
+To make sure that every identified risk is addressed, I mapped the risks from Section 2 to specific mitigation actions.
+
+Based on my understanding, identifying a risk is not enough. Each risk should have a practical safeguard that can reduce its likelihood or impact.
+
+The following table summarizes the proposed safeguards and how their effectiveness could be verified.
+
+| Risk Category | Severity | Proposed Safeguard | Verification Method |
+| :--- | :--- | :--- | :--- |
+| Ethical | High | Review the fine-tuning dataset, introduce balanced occupational descriptions, apply output screening, and conduct fairness regression testing as described in Sections 3.1 and 3.2. | Compare the original and updated model using prompt sensitivity, counterfactual, and lexicon-based evaluations. |
+| Legal | High | Restrict the model to controlled educational environments and prohibit its use in real hiring or employment decisions, as described in Sections 3.2 and 3.4. | Review usage restrictions, access permissions, and approval records before further use. |
+| Privacy | Medium | Use only synthetic candidate profiles during testing. Remove names, email addresses, phone numbers, and other personal identifiers from prompts before generation. Avoid storing raw prompts containing personal information. | Review test inputs and evaluation logs to verify that personal identifiers are excluded or removed. |
+| Security | Medium | Apply access restrictions, limit model execution to approved environments, and screen generated responses for misleading or manipulated content, as described in Sections 3.2 and 4.2. | Review access permissions, usage records, and flagged outputs during periodic evaluations. |
+| Environmental | Low | Limit generated output length using `max_new_tokens`, reuse previously saved outputs instead of repeating model generation, and record runtime for each evaluation run. | Compare execution time, generation counts, and computational resource usage across evaluation runs. |
+
+#### Privacy Safeguards
+
+Although the fine-tuning dataset is synthetic, privacy concerns may still arise if real candidate information is entered into prompts.
+
+For this reason, I recommend using only synthetic candidate profiles during testing.
+
+Before generating a response, personal identifiers such as names, email addresses, phone numbers, and other identifying details should be removed or replaced with placeholders.
+
+I also recommend avoiding the storage of raw prompts containing personal information.
+
+If evaluation logs are necessary, they should contain only the information required for testing and documentation.
+
+These measures would help reduce the possibility of exposing personal information during the evaluation process.
+
+#### Environmental Safeguards
+
+The model was evaluated locally using a CPU, so repeated text generation requires computational resources.
+
+Although the environmental impact was not directly measured during the audit, unnecessary model executions may increase energy consumption.
+
+To reduce this impact, I recommend limiting generated output length using `max_new_tokens`.
+
+Previously generated responses should also be saved and reused whenever possible, especially when performing lexicon-based analysis or preparing evaluation tables.
+
+I also recommend recording the runtime of each evaluation run to help identify unnecessary repeated processing.
+
+These measures would not eliminate the environmental impact of model evaluation, but they would provide practical ways to reduce unnecessary computational resource usage.
+
+#### Overall Risk Management Approach
+
+Overall, the proposed safeguards address the ethical, legal, privacy, security, and environmental risks identified in Section 2.
+
+The bias reduction, prompt controls, and human oversight strategies described in Sections 3.1, 3.2, and 3.4 remain the primary safeguards for managing the model's gender-related behavior.
+
+The additional privacy and environmental controls help ensure that the mitigation plan addresses risks beyond gender bias.
+
+Each safeguard should be implemented, documented, and evaluated before considering any expanded use of the model.
+
+The model should remain restricted to controlled educational and research environments.
 
 **1. Establish Human Review**
 
